@@ -1,6 +1,7 @@
 import { SidebarContainer } from "@/components/sidebar";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarContextProviderProps } from "@/types/sidebar-types";
+import { AppBar } from "@/components/app-bar";
 
 export function SidebarContextProvider({
   children,
@@ -9,7 +10,10 @@ export function SidebarContextProvider({
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       <SidebarContainer />
-      <main>{children}</main>
+      <SidebarInset>
+        <AppBar />
+        {children}
+      </SidebarInset>
     </SidebarProvider>
   );
 }
