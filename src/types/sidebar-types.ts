@@ -1,5 +1,4 @@
 
-
 import { LucideIcon } from "lucide-react";
 
 export interface SidebarContextProviderProps {
@@ -13,6 +12,7 @@ export interface SidebarItem {
   href: string;
   icon?: LucideIcon;
   description?: string;
+  subItems?: SidebarItem[];
 }
 
 export interface SidebarGroup {

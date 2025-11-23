@@ -1,4 +1,4 @@
-  const API_VERSION = "v1";
+const API_VERSION = "v1";
 
 export const API_ENDPOINTS = {
     VAULT_LOCKERS: {
@@ -12,5 +12,10 @@ export const API_ENDPOINTS = {
         BY_ID: (id: string) => `/api/${API_VERSION}/vault-credentials/${id}`,
         BY_NAME: (name: string) => `/api/${API_VERSION}/vault-credentials/by-name/${name}`,
         API_KEY: (name: string) => `/api/${API_VERSION}/vault-credentials/${name}/api-key`,
+    },
+    MODELS: {
+        BASE: `/api/${API_VERSION}/models`,
+        BY_ID: (id: string) => `/api/${API_VERSION}/models/${id}`,
+        BY_TYPE: (type: string) => `/api/${API_VERSION}/models/type/${type}`,
     },
 } as const;

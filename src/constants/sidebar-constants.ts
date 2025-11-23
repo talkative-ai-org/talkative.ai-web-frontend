@@ -15,6 +15,9 @@ import {
   Wrench,
   Code2,
   Variable,
+  Brain,
+  Mic,
+  Volume2,
 } from "lucide-react";
 
 export const SIDEBAR_MENU: SidebarMenu = [
@@ -75,6 +78,36 @@ export const SIDEBAR_MENU: SidebarMenu = [
         href: "/vault",
         icon: KeyRound,
         description: "Store/manage API keys (LLM, TTS, STT), secrets, tokens.",
+      },
+      {
+        key: "models",
+        title: "Models",
+        href: "/models/llm",
+        icon: Brain,
+        description: "Configure LLM, STT, and TTS model providers.",
+        subItems: [
+          {
+            key: "models_llm",
+            title: "LLM",
+            href: "/models/llm",
+            icon: Brain,
+            description: "Large Language Model configurations",
+          },
+          {
+            key: "models_stt",
+            title: "STT",
+            href: "/models/stt",
+            icon: Mic,
+            description: "Speech-to-Text model configurations",
+          },
+          {
+            key: "models_tts",
+            title: "TTS",
+            href: "/models/tts",
+            icon: Volume2,
+            description: "Text-to-Speech model configurations",
+          },
+        ],
       },
       {
         key: SidebarKey.KnowledgeBase,

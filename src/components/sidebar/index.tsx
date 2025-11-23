@@ -10,15 +10,28 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
   SidebarSeparator,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { SIDEBAR_MENU } from "@/constants/sidebar-constants";
-import { Settings, User } from "lucide-react";
+import { Settings, User, ChevronRight } from "lucide-react";
 import SidebarLogo from "./children/sidebar-logo";
 import { HoverMenuItem } from "./children/hover-menu-item";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { SidebarMenuButton } from "@/components/ui/sidebar";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function SidebarContainer() {
+  const pathname = usePathname();
+
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b border-sidebar-border p-4">
@@ -43,6 +56,57 @@ export function SidebarContainer() {
                   {section.items.map((item) => {
                     const Icon = item.icon;
                     if (!Icon) return null;
+
+                    // If item has sub-items, render as collapsible
+                    if (item.subItems && item.subItems.length > 0) {
+                      const hasActiveSubItem = item.subItems.some(
+                        (subItem) => pathname === subItem.href
+                      );
+                      
+                      return (
+                        <Collapsible key={item.key} defaultOpen className="group/collapsible">
+                          <SidebarMenuItem>
+                            <CollapsibleTrigger asChild>
+                              <SidebarMenuButton 
+                                className="gap-5"
+                                isActive={hasActiveSubItem}
+                              >
+                                <Icon
+                                  size={20}
+                                  strokeWidth={2.5}
+                                  className="shrink-0"
+                                />
+                                <span className="text-[15px] font-medium">
+                                  {item.title}
+                                </span>
+                                <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                              </SidebarMenuButton>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent>
+                              <SidebarMenuSub className="gap-4 mt-1">
+                                {item.subItems.map((subItem) => {
+                                  const SubIcon = subItem.icon;
+                                  const isActive = pathname === subItem.href;
+                                  
+                                  return (
+                                    <SidebarMenuSubItem key={subItem.key}>
+                                      <SidebarMenuSubButton asChild isActive={isActive}>
+                                        <Link href={subItem.href}>
+                                          {SubIcon && <SubIcon size={16} />}
+                                          <span>{subItem.title}</span>
+                                        </Link>
+                                      </SidebarMenuSubButton>
+                                    </SidebarMenuSubItem>
+                                  );
+                                })}
+                              </SidebarMenuSub>
+                            </CollapsibleContent>
+                          </SidebarMenuItem>
+                        </Collapsible>
+                      );
+                    }
+
+                    // Regular item without sub-items
                     return (
                       <SidebarMenuItem key={item.key}>
                         <HoverMenuItem

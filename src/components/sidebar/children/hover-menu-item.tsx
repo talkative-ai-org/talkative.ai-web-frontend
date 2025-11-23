@@ -9,6 +9,7 @@ import {
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import Link from "next/link";
 import { LucideIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 interface HoverMenuItemProps {
   href: string;
@@ -19,6 +20,8 @@ interface HoverMenuItemProps {
 
 export function HoverMenuItem({ href, icon: Icon, title, description }: HoverMenuItemProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = pathname === href;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -27,7 +30,7 @@ export function HoverMenuItem({ href, icon: Icon, title, description }: HoverMen
           onMouseEnter={() => setOpen(true)}
           onMouseLeave={() => setOpen(false)}
         >
-          <SidebarMenuButton asChild className="gap-5">
+          <SidebarMenuButton asChild className="gap-5" isActive={isActive}>
             <Link href={href}>
               <Icon
                 size={20}
